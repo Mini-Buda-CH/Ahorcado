@@ -1,0 +1,109 @@
+/* Letrero de aeropuerto */
+
+.letrero {
+  --hueco: max(4px, 0.6cqi);
+  --por-ancho: calc((100cqi - (var(--columnas) - 1) * var(--hueco)) / var(--columnas));
+  --por-alto: calc((100cqb - (var(--renglones) - 1) * var(--hueco)) / var(--renglones) * 0.7);
+  --ancho: min(var(--por-ancho), var(--por-alto), 160px);
+
+  display: grid;
+  gap: var(--hueco);
+  justify-items: center;
+}
+
+.renglon {
+  display: flex;
+  gap: var(--hueco);
+}
+
+.paleta,
+.hueco {
+  flex: none;
+  width: var(--ancho);
+  height: calc(var(--ancho) / 0.7);
+}
+
+.paleta {
+  position: relative;
+  perspective: calc(var(--ancho) * 6);
+  color: var(--paleta-texto);
+  font-family: var(--fuente-letrero);
+  font-weight: 800;
+  font-size: calc(var(--ancho) * 0.95);
+}
+
+/* Bisagra: la línea donde se parte la paleta */
+.paleta::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 1px) 0 auto;
+  height: 2px;
+  background: var(--paleta-bisagra);
+  z-index: 3;
+}
+
+.mitad,
+.hoja {
+  position: absolute;
+  inset-inline: 0;
+  height: 50%;
+  overflow: hidden;
+}
+
+.arriba,
+.hoja-arriba {
+  top: 0;
+  border-radius: var(--paleta-radio) var(--paleta-radio) 0 0;
+  background: linear-gradient(180deg, var(--paleta-arriba) 0%, var(--paleta-fondo) 100%);
+  transform-origin: 50% 100%;
+}
+
+.abajo,
+.hoja-abajo {
+  bottom: 0;
+  border-radius: 0 0 var(--paleta-radio) var(--paleta-radio);
+  background: linear-gradient(180deg, var(--paleta-abajo) 0%, var(--paleta-fondo) 100%);
+  transform-origin: 50% 0;
+}
+
+/* En reposo las hojas quedan de canto y no se ven */
+.hoja {
+  z-index: 2;
+  backface-visibility: hidden;
+}
+
+.hoja-arriba {
+  transform: rotateX(-90deg);
+}
+
+.hoja-abajo {
+  transform: rotateX(90deg);
+}
+
+.mitad > span,
+.hoja > span {
+  position: absolute;
+  inset-inline: 0;
+  height: 200%;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.arriba > span,
+.hoja-arriba > span {
+  top: 0;
+}
+
+.abajo > span,
+.hoja-abajo > span {
+  top: -100%;
+}
+
+.paleta.oculta .mitad {
+  background: var(--paleta-oculta);
+}
+
+.paleta.signo {
+  color: var(--color-tenue);
+}
